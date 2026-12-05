@@ -34,10 +34,8 @@ jobs:
     runs-on: ${{ github.repository == 'calcom/cal.com' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
     services:
       postgres:
+        # No Docker Hub credentials: empty secrets (e.g. on forks) make the workflow template invalid.
         image: postgres:13
-        credentials:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
