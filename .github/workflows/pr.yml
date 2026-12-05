@@ -369,6 +369,13 @@ jobs:
     uses: ./.github/workflows/e2e.yml
     secrets: inherit
 
+  e2e-visual:
+    name: Tests
+    needs: [prepare]
+    if: ${{ needs.prepare.outputs.run-e2e == 'true' && needs.prepare.outputs.has-files-requiring-all-checks == 'true' }}
+    uses: ./.github/workflows/e2e-visual.yml
+    secrets: inherit
+
   check-api-v2-breaking-changes:
     name: Check API v2 breaking changes
     needs: [prepare]

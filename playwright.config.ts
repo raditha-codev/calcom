@@ -88,6 +88,15 @@ const DEFAULT_CHROMIUM: NonNullable<PlaywrightTestConfig["projects"]>[number]["u
   },
 };
 
+// Visual regression specs keep one snapshot directory per project so desktop and mobile baselines stay separate.
+const VISUAL_SNAPSHOT_PATH_TEMPLATE =
+  "{testDir}/{testFileDir}/{testFileName}-snapshots/{projectName}/{arg}{ext}";
+
+const VISUAL_EXPECT: NonNullable<PlaywrightTestConfig["projects"]>[number]["expect"] = {
+  timeout: DEFAULT_EXPECT_TIMEOUT,
+  toHaveScreenshot: { animations: "disabled", scale: "css", maxDiffPixelRatio: 0.01 },
+};
+
 const config: PlaywrightTestConfig = {
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -115,12 +124,33 @@ const config: PlaywrightTestConfig = {
       name: "@calcom/web",
       testDir: "./apps/web/playwright",
       testMatch: /.*\.e2e\.tsx?/,
+      testIgnore: /.*\.visual\.e2e\.tsx?/,
       expect: {
         timeout: DEFAULT_EXPECT_TIMEOUT,
       },
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore TS definitions for USE are wrong.
       use: DEFAULT_CHROMIUM,
+    },
+    {
+      name: "@calcom/web-visual",
+      testDir: "./apps/web/playwright",
+      testMatch: /.*\.visual\.e2e\.tsx?/,
+      snapshotPathTemplate: VISUAL_SNAPSHOT_PATH_TEMPLATE,
+      expect: VISUAL_EXPECT,
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore TS definitions for USE are wrong.
+      use: DEFAULT_CHROMIUM,
+    },
+    {
+      name: "@calcom/web-visual-mobile",
+      testDir: "./apps/web/playwright",
+      testMatch: /.*\.visual\.e2e\.tsx?/,
+      snapshotPathTemplate: VISUAL_SNAPSHOT_PATH_TEMPLATE,
+      expect: VISUAL_EXPECT,
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore TS definitions for USE are wrong.
+      use: { ...DEFAULT_CHROMIUM, ...devices["Pixel 7"] },
     },
     {
       name: "@calcom/app-store",
