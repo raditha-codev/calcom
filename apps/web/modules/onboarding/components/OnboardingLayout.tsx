@@ -1,13 +1,12 @@
 "use client";
 
+import { useLocale } from "@calcom/lib/hooks/useLocale";
+import { Button } from "@calcom/ui/components/button";
+import { Logo } from "@calcom/ui/components/logo";
 import classNames from "classnames";
 import { signOut } from "next-auth/react";
 import { Children, type ReactNode } from "react";
 import { Toaster } from "sonner";
-
-import { useLocale } from "@calcom/lib/hooks/useLocale";
-import { Button } from "@calcom/ui/components/button";
-import { Logo } from "@calcom/ui/components/logo";
 
 type OnboardingLayoutProps = {
   userEmail: string;
@@ -60,6 +59,7 @@ export const OnboardingLayout = ({ userEmail, currentStep, totalSteps, children 
                     "h-[4px] w-[4px] bg-[var(--cal-text-subtle)]": isPast,
                     "h-[4px] w-[4px] bg-[var(--cal-text-muted)] opacity-50": isUpcoming,
                   })}
+                  role="img"
                   aria-label={`Step ${step} of ${totalSteps}`}
                 />
               );

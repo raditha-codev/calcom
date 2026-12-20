@@ -1,11 +1,9 @@
-import { useCallback, useMemo } from "react";
-import { shallow } from "zustand/shallow";
-
 import { useIsPlatform } from "@calcom/atoms/hooks/useIsPlatform";
 import dayjs from "@calcom/dayjs";
 import { useIsEmbed } from "@calcom/embed-core/embed-iframe";
 import { useBookerStoreContext } from "@calcom/features/bookings/Booker/BookerStoreProvider";
 import { useInitializeWeekStart } from "@calcom/features/bookings/Booker/components/hooks/useInitializeWeekStart";
+import type { BookerLayout } from "@calcom/features/bookings/Booker/types";
 import { WEBAPP_URL } from "@calcom/lib/constants";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import { BookerLayouts } from "@calcom/prisma/zod-utils";
@@ -14,9 +12,9 @@ import { ButtonGroup } from "@calcom/ui/components/buttonGroup";
 import { ToggleGroup } from "@calcom/ui/components/form";
 import { Icon } from "@calcom/ui/components/icon";
 import { Tooltip } from "@calcom/ui/components/tooltip";
-
 import { TimeFormatToggle } from "@calcom/web/modules/bookings/components/TimeFormatToggle";
-import type { BookerLayout } from "@calcom/features/bookings/Booker/types";
+import { useCallback, useMemo } from "react";
+import { shallow } from "zustand/shallow";
 
 export function Header({
   extraDays,
@@ -195,7 +193,7 @@ const LayoutToggle = ({
         label: (
           <>
             <Icon name="calendar" width="16" height="16" />
-            <span className="sr-only">${t("switch_monthly")}</span>
+            <span className="sr-only">{t("switch_monthly")}</span>
           </>
         ),
         tooltip: t("switch_monthly"),
@@ -205,7 +203,7 @@ const LayoutToggle = ({
         label: (
           <>
             <Icon name="grid-3x3" width="16" height="16" />
-            <span className="sr-only">${t("switch_weekly")}</span>
+            <span className="sr-only">{t("switch_weekly")}</span>
           </>
         ),
         tooltip: t("switch_weekly"),
@@ -215,7 +213,7 @@ const LayoutToggle = ({
         label: (
           <>
             <Icon name="columns-3" width="16" height="16" />
-            <span className="sr-only">${t("switch_columnview")}</span>
+            <span className="sr-only">{t("switch_columnview")}</span>
           </>
         ),
         tooltip: t("switch_columnview"),

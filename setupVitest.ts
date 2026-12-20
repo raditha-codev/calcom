@@ -1,9 +1,18 @@
+import type { CalendarService } from "@calcom/types/Calendar";
 import matchers from "@testing-library/jest-dom/matchers";
+import { toHaveNoViolations } from "jest-axe";
 import ResizeObserver from "resize-observer-polyfill";
-import { vi, expect } from "vitest";
+import { expect, vi } from "vitest";
 import createFetchMock from "vitest-fetch-mock";
 
-import type { CalendarService } from "@calcom/types/Calendar";
+declare module "vitest" {
+  interface Assertion {
+    toHaveNoViolations(): void;
+  }
+  interface AsymmetricMatchersContaining {
+    toHaveNoViolations(): void;
+  }
+}
 
 global.ResizeObserver = ResizeObserver;
 const fetchMocker = createFetchMock(vi);
@@ -12,6 +21,23 @@ const fetchMocker = createFetchMock(vi);
 fetchMocker.enableMocks();
 
 expect.extend(matchers);
+expect.extend(toHaveNoViolations);
+
+if (typeof window !== "undefined" && !window.matchMedia) {
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    value: vi.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  });
+}
 
 class MockExchangeCalendarService implements CalendarService {
   constructor() {}

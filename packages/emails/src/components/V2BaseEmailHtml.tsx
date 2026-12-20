@@ -4,14 +4,14 @@ import EmailBodyLogo from "./EmailBodyLogo";
 import EmailHead from "./EmailHead";
 import EmailScheduledBodyHeaderContent from "./EmailScheduledBodyHeaderContent";
 import EmailSchedulingBodyDivider from "./EmailSchedulingBodyDivider";
-import EmailSchedulingBodyHeader, { BodyHeadType } from "./EmailSchedulingBodyHeader";
+import EmailSchedulingBodyHeader, { type BodyHeadType } from "./EmailSchedulingBodyHeader";
 import RawHtml from "./RawHtml";
 import Row from "./Row";
 
-const Html = (props: { children: React.ReactNode }) => (
+const Html = (props: { children: React.ReactNode; lang?: string }) => (
   <>
     <RawHtml html="<!doctype html>" />
-    <html>{props.children}</html>
+    <html lang={props.lang}>{props.children}</html>
   </>
 );
 
@@ -22,9 +22,10 @@ export const V2BaseEmailHtml = (props: {
   title?: string;
   subtitle?: React.ReactNode;
   headerType?: BodyHeadType;
+  lang?: string;
 }) => {
   return (
-    <Html>
+    <Html lang={props.lang}>
       <EmailHead title={props.subject} />
       <body style={{ wordSpacing: "normal", backgroundColor: "#F3F4F6" }}>
         <div style={{ backgroundColor: "#F3F4F6" }}>

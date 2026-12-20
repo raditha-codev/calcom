@@ -1,15 +1,13 @@
 "use client";
 
-import { useForm, Controller } from "react-hook-form";
-
-import { useLocale } from "@calcom/lib/hooks/useLocale";
-import { Button } from "@calcom/ui/components/button";
-import { Form, Select, NumberInput } from "@calcom/ui/components/form";
-
-import { useFilterValue, useDataTable } from "@calcom/features/data-table/hooks";
+import { useDataTable, useFilterValue } from "@calcom/features/data-table/hooks";
 import type { FilterableColumn } from "@calcom/features/data-table/lib/types";
-import { ZNumberFilterValue, ColumnFilterType } from "@calcom/features/data-table/lib/types";
+import { ColumnFilterType, ZNumberFilterValue } from "@calcom/features/data-table/lib/types";
+import { useLocale } from "@calcom/lib/hooks/useLocale";
 import type { FilterType } from "@calcom/types/data-table";
+import { Button } from "@calcom/ui/components/button";
+import { Form, NumberInput, Select } from "@calcom/ui/components/form";
+import { Controller, useForm } from "react-hook-form";
 import { numberFilterOperatorOptions } from "./utils";
 
 export type NumberFilterOptionsProps = {
@@ -68,7 +66,7 @@ export function NumberFilterOptions({ column }: NumberFilterOptionsProps) {
             )}
           />
 
-          <div className="bg-subtle -mx-3 my-2 h-px" role="separator" />
+          <hr className="bg-subtle -mx-3 my-2 h-px border-0" />
 
           <div className="flex items-center justify-between">
             <Button

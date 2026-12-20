@@ -1,6 +1,3 @@
-import { useEffect } from "react";
-import { shallow } from "zustand/shallow";
-
 import type { Dayjs } from "@calcom/dayjs";
 import dayjs from "@calcom/dayjs";
 import { useEmbedStyles } from "@calcom/embed-core/embed-iframe";
@@ -15,6 +12,8 @@ import classNames from "@calcom/ui/classNames";
 import { Button } from "@calcom/ui/components/button";
 import { SkeletonText } from "@calcom/ui/components/skeleton";
 import { Tooltip } from "@calcom/ui/components/tooltip";
+import { useEffect } from "react";
+import { shallow } from "zustand/shallow";
 
 import NoAvailabilityDialog from "./NoAvailabilityDialog";
 
@@ -87,12 +86,12 @@ const Day = ({
         active
           ? "bg-brand-default text-brand"
           : !disabled
-          ? `${
-              !customClassName?.dayActive
-                ? "hover:border-brand-default text-emphasis bg-emphasis"
-                : `hover:border-brand-default ${customClassName.dayActive}`
-            }`
-          : `${customClassName ? "" : " text-mute"}`
+            ? `${
+                !customClassName?.dayActive
+                  ? "hover:border-brand-default text-emphasis bg-emphasis"
+                  : `hover:border-brand-default ${customClassName.dayActive}`
+              }`
+            : `${customClassName ? "" : " text-mute"}`
       )}
       data-testid="day"
       data-disabled={disabled}
@@ -312,12 +311,12 @@ const Days = ({
           {day === null ? (
             <div key={`e-${idx}`} />
           ) : props.isLoading ? (
-            <button
+            <div
+              aria-hidden="true"
               className="bg-cal-muted text-muted absolute bottom-0 left-0 right-0 top-0 mx-auto flex w-full items-center justify-center rounded-sm border-transparent text-center font-medium opacity-90 transition"
-              key={`e-${idx}`}
-              disabled>
+              key={`e-${idx}`}>
               <SkeletonText className="h-8 w-9" />
-            </button>
+            </div>
           ) : (
             <DayComponent
               customClassName={{

@@ -1,10 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import QRCode from "react-qr-code";
-import z from "zod";
-
 import { useBookingSuccessRedirect } from "@calcom/features/bookings/lib/bookingSuccessRedirect";
 import type { PaymentPageProps } from "@calcom/features/ee/payments/pages/payment";
 import { useCompatSearchParams } from "@calcom/lib/hooks/useCompatSearchParams";
@@ -14,6 +9,10 @@ import { trpc } from "@calcom/trpc/react";
 import { Button } from "@calcom/ui/components/button";
 import { Spinner } from "@calcom/ui/components/icon";
 import { showToast } from "@calcom/ui/components/toast";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import QRCode from "react-qr-code";
+import z from "zod";
 
 interface IAlbyPaymentComponentProps {
   payment: {
@@ -37,6 +36,7 @@ export const AlbyPaymentComponent = (props: IAlbyPaymentComponentProps) => {
   const { data } = payment;
   const [showQRCode, setShowQRCode] = useState(window.webln === undefined);
   const [isPaying, setPaying] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
   const { copyToClipboard, isCopied } = useCopy();
   const wrongUrl = (
     <>
@@ -68,18 +68,26 @@ export const AlbyPaymentComponent = (props: IAlbyPaymentComponentProps) => {
                       if (!window.webln) {
                         throw new Error("webln not found");
                       }
+                      setPaymentError(null);
                       setPaying(true);
                       await window.webln.enable();
                       window.webln.sendPayment(paymentRequest);
                     } catch (error) {
+                      const message = error instanceof Error ? error.message : String(error);
                       setPaying(false);
-                      alert((error as Error).message);
+                      setPaymentError(message);
+                      showToast(message, "error");
                     }
                   }}>
                   Pay Now
                 </Button>
               )}
             </div>
+          )}
+          {paymentError && (
+            <p role="alert" className="text-error text-center text-sm">
+              {paymentError}
+            </p>
           )}
           {showQRCode && (
             <>

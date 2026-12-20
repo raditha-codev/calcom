@@ -1,11 +1,12 @@
 "use client";
 
+import { useLocale } from "@calcom/lib/hooks/useLocale";
+import { showToast } from "@calcom/ui/components/toast";
 import { ChartCard } from "@calcom/web/modules/insights/components/ChartCard";
 import {
-  RoutingFunnelContent,
   legend,
+  RoutingFunnelContent,
 } from "@calcom/web/modules/insights/components/routing/RoutingFunnelContent";
-import { useLocale } from "@calcom/lib/hooks/useLocale";
 
 // Random sample data for playground testing
 const sampleRoutingFunnelData = [
@@ -73,7 +74,7 @@ export default function RoutingFunnelPlayground() {
           cta={{
             label: "Show all",
             onClick: () => {
-              alert("hello!");
+              showToast("hello!", "success");
             },
           }}>
           <RoutingFunnelContent data={sampleRoutingFunnelData} />

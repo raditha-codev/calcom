@@ -84,6 +84,7 @@
     "lint-staged": "lint-staged"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.3.10",
     "@changesets/changelog-github": "0.5.1",
     "@changesets/cli": "2.29.4",
@@ -94,12 +95,14 @@
     "@snaplet/copycat": "4.1.0",
     "@testing-library/jest-dom": "5.17.0",
     "@testing-library/react": "16.0.1",
+    "@types/jest-axe": "^3.5.9",
     "@vitest/ui": "4.0.16",
     "c8": "7.13.0",
     "checkly": "latest",
     "dotenv-checker": "1.1.5",
     "husky": "9.1.7",
     "i18n-unused": "0.13.0",
+    "jest-axe": "^11.0.0",
     "jest-diff": "29.7.0",
     "jest-summarizing-reporter": "1.1.4",
     "lint-staged": "12.5.0",

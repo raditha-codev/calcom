@@ -1,9 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useLayoutEffect } from "react";
-
 import {
   getOrgDomainConfigFromHostname,
   subdomainSuffix,
@@ -11,6 +7,9 @@ import {
 import { DOCS_URL, IS_CALCOM, WEBSITE_URL } from "@calcom/lib/constants";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import { Icon } from "@calcom/ui/components/icon";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useLayoutEffect } from "react";
 
 enum PageType {
   ORG = "ORG",
@@ -41,8 +40,9 @@ function getPageInfo(pathname: string, host: string) {
     return {
       username: currentOrgDomain ?? "",
       pageType: PageType.ORG,
-      url: `${WEBSITE_URL}/signup?callbackUrl=settings/organizations/new%3Fslug%3D${currentOrgDomain?.replace("/", "") ?? ""
-        }`,
+      url: `${WEBSITE_URL}/signup?callbackUrl=settings/organizations/new%3Fslug%3D${
+        currentOrgDomain?.replace("/", "") ?? ""
+      }`,
     };
   }
 }
@@ -144,7 +144,7 @@ export function NotFound({ host }: { host: string }) {
         </div>
         <div className="mt-12">
           {((!isSubpage && IS_CALCOM) || pageType === PageType.ORG || pageType === PageType.TEAM) && (
-            <ul role="list" className="my-4">
+            <ul className="my-4">
               <li className="border-2 border-green-500 px-4 py-2">
                 <a
                   href={url}
@@ -162,8 +162,9 @@ export function NotFound({ host }: { host: string }) {
                         <span className="focus:outline-none">
                           <span className="absolute inset-0" aria-hidden="true" />
                           {t("register")}{" "}
-                          <strong className="text-green-500">{`${pageType === PageType.TEAM ? `${new URL(WEBSITE_URL).host}/team/` : ""
-                            }${username}${pageType === PageType.ORG ? `.${subdomainSuffix()}` : ""}`}</strong>
+                          <strong className="text-green-500">{`${
+                            pageType === PageType.TEAM ? `${new URL(WEBSITE_URL).host}/team/` : ""
+                          }${username}${pageType === PageType.ORG ? `.${subdomainSuffix()}` : ""}`}</strong>
                         </span>
                       </span>
                     </h3>
@@ -177,7 +178,7 @@ export function NotFound({ host }: { host: string }) {
             </ul>
           )}
           <h2 className="text-subtle text-sm font-semibold uppercase tracking-wide">{t("popular_pages")}</h2>
-          <ul role="list" className="border-subtle divide-subtle divide-y">
+          <ul className="border-subtle divide-subtle divide-y">
             {links
               .filter((_, idx) => pageType === PageType.ORG || idx !== 0)
               .map((link, linkIdx) => (

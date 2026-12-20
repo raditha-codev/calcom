@@ -1,11 +1,22 @@
 import matchers from "@testing-library/jest-dom/matchers";
+import { toHaveNoViolations } from "jest-axe";
 import React from "react";
 import ResizeObserver from "resize-observer-polyfill";
-import { vi, afterEach, expect } from "vitest";
+import { afterEach, expect, vi } from "vitest";
+
+declare module "vitest" {
+  interface Assertion {
+    toHaveNoViolations(): void;
+  }
+  interface AsymmetricMatchersContaining {
+    toHaveNoViolations(): void;
+  }
+}
 
 global.React = React;
 global.ResizeObserver = ResizeObserver;
 expect.extend(matchers);
+expect.extend(toHaveNoViolations);
 
 afterEach(() => {
   vi.resetAllMocks();
