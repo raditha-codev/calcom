@@ -36,6 +36,7 @@ export const AlbyPaymentComponent = (props: IAlbyPaymentComponentProps) => {
   const { data } = payment;
   const [showQRCode, setShowQRCode] = useState(window.webln === undefined);
   const [isPaying, setPaying] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
   const { copyToClipboard, isCopied } = useCopy();
   const wrongUrl = (
     <>
@@ -67,18 +68,26 @@ export const AlbyPaymentComponent = (props: IAlbyPaymentComponentProps) => {
                       if (!window.webln) {
                         throw new Error("webln not found");
                       }
+                      setPaymentError(null);
                       setPaying(true);
                       await window.webln.enable();
                       window.webln.sendPayment(paymentRequest);
                     } catch (error) {
+                      const message = error instanceof Error ? error.message : String(error);
                       setPaying(false);
-                      showToast((error as Error).message, "error");
+                      setPaymentError(message);
+                      showToast(message, "error");
                     }
                   }}>
                   Pay Now
                 </Button>
               )}
             </div>
+          )}
+          {paymentError && (
+            <p role="alert" className="text-error text-center text-sm">
+              {paymentError}
+            </p>
           )}
           {showQRCode && (
             <>
