@@ -12,7 +12,7 @@ import Row from "./Row";
 const Html = (props: { children: React.ReactNode }) => (
   <>
     <RawHtml html="<!doctype html>" />
-    <html>{props.children}</html>
+    <html lang="en">{props.children}</html>
   </>
 );
 
@@ -197,7 +197,7 @@ export const BaseEmailHtml = (props: {
               </Row>
             </div>
           </div>
-          {!Boolean(props.hideLogo) && <EmailBodyLogo />}
+          {!props.hideLogo && <EmailBodyLogo />}
           <RawHtml html="<!--[if mso | IE]></td></tr></table><![endif]-->" />
         </div>
       </body>

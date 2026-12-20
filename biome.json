@@ -69,7 +69,18 @@
     },
     "rules": {
       "recommended": true,
-      "a11y": "off"
+      "a11y": {
+        "useButtonType": "warn",
+        "noNoninteractiveElementInteractions": "warn",
+        "useKeyWithClickEvents": "warn",
+        "noStaticElementInteractions": "warn",
+        "noSvgWithoutTitle": "warn",
+        "noLabelWithoutControl": "warn",
+        "useSemanticElements": "warn",
+        "noAutofocus": "warn",
+        "noNoninteractiveTabindex": "warn",
+        "noNoninteractiveElementToInteractiveRole": "warn"
+      }
     }
   },
   "overrides": [

@@ -1,11 +1,8 @@
-import { useState, useEffect } from "react";
-
 import { useLocale } from "@calcom/lib/hooks/useLocale";
-import { Input } from "@calcom/ui/components/form";
-import { Label } from "@calcom/ui/components/form";
-import { Select } from "@calcom/ui/components/form";
+import { Input, Label, Select } from "@calcom/ui/components/form";
+import { useEffect, useState } from "react";
 
-import type { LocalRouteWithRaqbStates, AttributeRoutingConfig } from "../../routing-forms/types/types";
+import type { AttributeRoutingConfig, LocalRouteWithRaqbStates } from "../../routing-forms/types/types";
 import { appDataSchema } from "../zod";
 
 enum SalesforceRoutingConfig {
@@ -117,7 +114,8 @@ const RoutingFormOptions = ({
     <div>
       <div className="flex">
         <span className="text-emphasis flex items-center text-sm">
-          <img src="/app-store/salesforce/icon.png" className="mr-2 h-6 w-6" /> {t("salesforce_option")}
+          <img src="/app-store/salesforce/icon.png" alt="" className="mr-2 h-6 w-6" />{" "}
+          {t("salesforce_option")}
         </span>
         {isAppDisabled ? (
           <Select value={appDisabledOption} isDisabled className="ml-2 w-full" />

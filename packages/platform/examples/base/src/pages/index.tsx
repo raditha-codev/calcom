@@ -1,9 +1,8 @@
-import { Navbar } from "@/components/Navbar";
+import { Connect, StripeConnect } from "@calcom/atoms";
 import { Inter, Poppins } from "next/font/google";
 // eslint-disable-next-line @calcom/eslint/deprecated-imports-next-router
 import { useRouter } from "next/router";
-
-import { Connect, StripeConnect } from "@calcom/atoms";
+import { Navbar } from "@/components/Navbar";
 
 const inter = Inter({ subsets: ["latin"] });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "800"] });
@@ -54,7 +53,7 @@ export default function Home(props: { calUsername: string; calEmail: string }) {
             width="76%"
             height="76%"
             className="rounded-lg shadow-2xl"
-            alt="cover image"
+            alt="Cover"
             src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?q=80&w=2668&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           />
         </div>

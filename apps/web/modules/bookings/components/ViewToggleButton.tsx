@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import useMediaQuery from "@calcom/lib/hooks/useMediaQuery";
 import { ToggleGroup } from "@calcom/ui/components/form";
 import { Icon } from "@calcom/ui/components/icon";
+import { useEffect } from "react";
 
 import { useBookingsView } from "../hooks/useBookingsView";
 
@@ -40,13 +39,13 @@ export function ViewToggleButton({ bookingsV3Enabled }: ViewToggleButtonProps) {
         options={[
           {
             value: "list",
-            label: "",
+            label: <span className="sr-only">{t("list_view")}</span>,
             tooltip: t("list_view"),
             iconLeft: <Icon name="menu" className="h-4 w-4" />,
           },
           {
             value: "calendar",
-            label: "",
+            label: <span className="sr-only">{t("calendar_view")}</span>,
             tooltip: t("calendar_view"),
             iconLeft: <Icon name="calendar" className="h-4 w-4" />,
           },

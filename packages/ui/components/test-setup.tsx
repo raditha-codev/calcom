@@ -1,7 +1,17 @@
 import matchers from "@testing-library/jest-dom/matchers";
 import { cleanup } from "@testing-library/react";
+import { toHaveNoViolations } from "jest-axe";
 import React from "react";
 import { afterEach, expect, vi } from "vitest";
+
+declare module "vitest" {
+  interface Assertion {
+    toHaveNoViolations(): void;
+  }
+  interface AsymmetricMatchersContaining {
+    toHaveNoViolations(): void;
+  }
+}
 
 // For next.js webapp compponent that use "preserve" for jsx in tsconfig.json
 global.React = React;
@@ -105,6 +115,23 @@ global.ResizeObserver = vi.fn().mockImplementation(() => ({
 }));
 
 expect.extend(matchers);
+expect.extend(toHaveNoViolations);
+
+if (typeof window !== "undefined" && !window.matchMedia) {
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    value: vi.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  });
+}
 
 afterEach(() => {
   cleanup();

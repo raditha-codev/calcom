@@ -1,7 +1,6 @@
-import { useState } from "react";
-
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import { Button } from "@calcom/ui/components/button";
+import { useState } from "react";
 
 import { SearchDialog } from "./SearchDialog";
 
@@ -19,7 +18,7 @@ export default function SelectGifInput(props: ISelectGifInput) {
     <div className="flex flex-col items-start space-x-2 stack-y-2 rtl:space-x-reverse">
       {selectedGif && (
         <div className="min-h-[200px]">
-          <img alt="Selected Gif Image" src={selectedGif} />
+          <img alt="Selected GIF" src={selectedGif} />
         </div>
       )}
       <div className="flex gap-2">

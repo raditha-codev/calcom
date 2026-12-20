@@ -1,12 +1,11 @@
 "use client";
 
+import { useLocale } from "@calcom/lib/hooks/useLocale";
+import classNames from "@calcom/ui/classNames";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ForwardRefExoticComponent, ReactNode } from "react";
 import React from "react";
-
-import { useLocale } from "@calcom/lib/hooks/useLocale";
-import classNames from "@calcom/ui/classNames";
 
 import type { ButtonProps } from "../button";
 import { Button } from "../button";
@@ -127,16 +126,17 @@ export function DialogHeader(props: DialogHeaderProps) {
 
   return (
     <div className="mb-4">
-      <h2
-        data-testid="dialog-title"
-        className="text-semibold text-emphasis font-cal mb-1 text-xl"
-        id="modal-title">
-        {props.title}
-      </h2>
+      <DialogPrimitive.Title asChild>
+        <h2 data-testid="dialog-title" className="text-semibold text-emphasis font-cal mb-1 text-xl">
+          <span id="modal-title">{props.title}</span>
+        </h2>
+      </DialogPrimitive.Title>
       {props.subtitle && (
-        <p className="text-subtle text-sm" data-testid="dialog-subtitle">
-          {props.subtitle}
-        </p>
+        <DialogPrimitive.Description asChild>
+          <p className="text-subtle text-sm" data-testid="dialog-subtitle">
+            {props.subtitle}
+          </p>
+        </DialogPrimitive.Description>
       )}
     </div>
   );

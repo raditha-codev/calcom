@@ -1,10 +1,8 @@
-import { useId } from "@radix-ui/react-id";
-import * as Label from "@radix-ui/react-label";
-import * as PrimitiveSwitch from "@radix-ui/react-switch";
-import type { ReactNode } from "react";
-import React from "react";
-
 import cx from "@calcom/ui/classNames";
+import { useId } from "@radix-ui/react-id";
+import * as PrimitiveSwitch from "@radix-ui/react-switch";
+import type React from "react";
+import type { ReactNode } from "react";
 
 import { Tooltip } from "../../tooltip";
 
@@ -40,7 +38,8 @@ export const Switch = (
     size = "base",
     ...primitiveProps
   } = props;
-  const id = useId();
+  const generatedId = useId();
+  const id = primitiveProps.id || generatedId;
   return (
     <Wrapper tooltip={props.tooltip}>
       <div
@@ -72,7 +71,7 @@ export const Switch = (
           />
         </PrimitiveSwitch.Root>
         {label && (
-          <Label.Root
+          <label
             htmlFor={id}
             className={cx(
               "text-emphasis font-medium",
@@ -81,7 +80,7 @@ export const Switch = (
               labelOnLeading && "flex-1"
             )}>
             {label}
-          </Label.Root>
+          </label>
         )}
       </div>
     </Wrapper>

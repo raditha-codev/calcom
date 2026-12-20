@@ -1,17 +1,17 @@
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import posthog from "posthog-js";
-import React, { Fragment, useState, useEffect } from "react";
-
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import useMediaQuery from "@calcom/lib/hooks/useMediaQuery";
 import { sessionStorage } from "@calcom/lib/webstorage";
 import classNames from "@calcom/ui/classNames";
 import { Badge } from "@calcom/ui/components/badge";
-import { Icon } from "@calcom/ui/components/icon";
 import type { IconName } from "@calcom/ui/components/icon";
+import { Icon } from "@calcom/ui/components/icon";
 import { SkeletonText } from "@calcom/ui/components/skeleton";
 import { Tooltip } from "@calcom/ui/components/tooltip";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import posthog from "posthog-js";
+import type React from "react";
+import { Fragment, useEffect, useState } from "react";
 
 import { useShouldDisplayNavigationItem } from "./useShouldDisplayNavigationItem";
 
@@ -65,7 +65,7 @@ export type NavigationItemType = {
 };
 
 const defaultIsCurrent: NavigationItemType["isCurrent"] = ({ isChild, item, pathname }) => {
-  return isChild ? item.href === pathname : item.href ? pathname?.startsWith(item.href) ?? false : false;
+  return isChild ? item.href === pathname : item.href ? (pathname?.startsWith(item.href) ?? false) : false;
 };
 
 export const NavigationItem: React.FC<{
@@ -187,7 +187,6 @@ export const NavigationItem: React.FC<{
             data-test-id={item.name}
             onClick={() => trackNavigationClick(item.name)}
             href={item.href}
-            aria-label={t(item.name)}
             target={item.target}
             className={classNames(
               "todesktop:py-[7px] text-default group flex items-center rounded-md px-2 py-1.5 text-sm font-medium transition",
@@ -217,7 +216,7 @@ export const NavigationItem: React.FC<{
             )}
             {isLocaleReady ? (
               <span
-                className="hidden w-full justify-between truncate text-ellipsis lg:flex"
+                className="sr-only lg:not-sr-only lg:flex lg:w-full lg:justify-between lg:truncate lg:text-ellipsis"
                 data-testid={`${item.name}-test`}>
                 {t(item.name)}
                 {item.badge && item.badge}

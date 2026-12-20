@@ -1,6 +1,3 @@
-import { useState } from "react";
-import type { UseFormReturn } from "react-hook-form";
-
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import { Badge } from "@calcom/ui/components/badge";
 import { Button } from "@calcom/ui/components/button";
@@ -11,7 +8,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@calcom/ui/components/dropdown";
-import { InputError, Input } from "@calcom/ui/components/form";
+import { Input, InputError } from "@calcom/ui/components/form";
+import { useState } from "react";
+import type { UseFormReturn } from "react-hook-form";
 
 import type { FormValues } from "~/settings/my-account/profile-view";
 
@@ -51,6 +50,7 @@ const CustomEmailTextField = ({
         }`}>
         <Input
           {...formMethods.register(formMethodFieldName)}
+          aria-label={t("email")}
           className="ring-0 focus:ring-0 focus:shadow-none! flex-1 border-none bg-transparent px-3 py-1.5 text-sm outline-none"
           data-testid={dataTestId}
           onFocus={() => setInputFocus(true)}
@@ -75,6 +75,7 @@ const CustomEmailTextField = ({
                 size="xs"
                 color="minimal"
                 className="ml-2 rounded-md"
+                aria-label={t("more_options")}
                 data-testid="secondary-email-action-group-button"
               />
             </DropdownMenuTrigger>

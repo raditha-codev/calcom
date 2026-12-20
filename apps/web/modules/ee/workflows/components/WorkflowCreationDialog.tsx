@@ -1,17 +1,16 @@
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import posthog from "posthog-js";
-
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import { HttpError } from "@calcom/lib/http-error";
 import { trpc } from "@calcom/trpc/react";
 import cn from "@calcom/ui/classNames";
 import { Button } from "@calcom/ui/components/button";
 import { Dialog, DialogContent, DialogFooter } from "@calcom/ui/components/dialog";
-import { Icon } from "@calcom/ui/components/icon";
 import type { IconName } from "@calcom/ui/components/icon";
-import { RadioGroup, Radio, RadioIndicator } from "@calcom/ui/components/radio";
+import { Icon } from "@calcom/ui/components/icon";
+import { Radio, RadioGroup, RadioIndicator } from "@calcom/ui/components/radio";
 import { showToast } from "@calcom/ui/components/toast";
+import { useRouter } from "next/navigation";
+import posthog from "posthog-js";
+import { useState } from "react";
 
 type WorkflowOptionCardProps = {
   title: string;
@@ -47,13 +46,7 @@ function WorkflowOptionCard(props: WorkflowOptionCardProps) {
             iconWrapperClassName
           )}>
           {image ? (
-            <img
-              src={image}
-              alt=""
-              role="presentation"
-              aria-hidden="true"
-              className={cn("text-default h-5 w-5")}
-            />
+            <img src={image} alt="" aria-hidden="true" className={cn("text-default h-5 w-5")} />
           ) : (
             <Icon name={icon || "circle-plus"} className={cn("text-default h-5 w-5")} aria-hidden="true" />
           )}
