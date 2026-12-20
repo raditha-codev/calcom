@@ -44,7 +44,7 @@ describe("Core UI components accessibility (jest-axe)", () => {
 
   it("Card has no axe violations", async () => {
     const { container } = render(
-      <Card variant="default" title="Event Type" description="30 minute meeting" />
+      <Card variant="basic" title="Event Type" description="30 minute meeting" />
     );
     expect(await axe(container)).toHaveNoViolations();
   });
