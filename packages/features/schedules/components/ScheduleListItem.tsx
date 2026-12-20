@@ -93,7 +93,7 @@ export function ScheduleListItem({
               variant="icon"
               color="secondary"
               StartIcon="ellipsis"
-              aria-label={t("more_options")}
+              aria-label={t("more")}
             />
           </DropdownMenuTrigger>
           <DropdownMenuContent>

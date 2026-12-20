@@ -75,7 +75,7 @@ const CustomEmailTextField = ({
                 size="xs"
                 color="minimal"
                 className="ml-2 rounded-md"
-                aria-label={t("more_options")}
+                aria-label={t("more")}
                 data-testid="secondary-email-action-group-button"
               />
             </DropdownMenuTrigger>

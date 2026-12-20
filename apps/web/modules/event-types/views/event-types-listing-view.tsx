@@ -644,7 +644,7 @@ export const InfiniteEventTypeList = ({
                               <DropdownMenuTrigger asChild data-testid={`event-type-options-${type.id}`}>
                                 <Button
                                   type="button"
-                                  aria-label={t("more_options")}
+                                  aria-label={t("more")}
                                   variant="icon"
                                   color="secondary"
                                   StartIcon="ellipsis"
